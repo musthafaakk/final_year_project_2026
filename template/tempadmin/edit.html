@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+  <head>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Admin - Edit Product | Kaiadmin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <link rel="icon" href="{% static 'stadmin/assets/img/kaiadmin/favicon.ico' %}" type="image/x-icon" />
+
+    <!-- Fonts and Icons -->
+    <script src="{% static 'stadmin/assets/js/plugin/webfont/webfont.min.js' %}"></script>
+    <script>
+      WebFont.load({
+        google: { families: ["Public Sans:300,400,500,600,700"] },
+        custom: {
+          families: [
+            "Font Awesome 5 Solid",
+            "Font Awesome 5 Regular",
+            "Font Awesome 5 Brands",
+            "simple-line-icons"
+          ],
+          urls: ["{% static 'stadmin/assets/css/fonts.min.css' %}"],
+        active: function () {
+          sessionStorage.fonts = true;
+        },
+      });
+    </script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'stadmin/assets/css/bootstrap.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'stadmin/assets/css/plugins.min.css' %}" />
+    <link rel="stylesheet" href="{% static 'stadmin/assets/css/kaiadmin.min.css' %}" />
+
+    <!-- 🌿 Custom Pastel Green Theme -->
+    <style>
+  body {
+    background-color: #11243fff; /* soft pastel green */
+  }
+
+  .main-panel {
+    background-color: #95b695ff; /* pastel green behind content */
+    min-height: 100vh;
+  }
+
+  .card {
+    background-color: #baf0baff; /* light neutral for card */
+    border: 1px solid #bfffbfff;
+    box-shadow: 0 2px 10px rgba(100, 120, 100, 0.1);
+  }
+
+  .card-header.bg-primary {
+    background-color: #8bbf8b !important; /* gentle green header */
+  }
+
+  /* 🔹 Updated Button Color: Dark Light Blue */
+  .btn-success {
+    background-color: #4a90e2; /* dark light blue */
+    border-color: #4a90e2;
+    color: #fff;
+  }
+
+  .btn-success:hover {
+    background-color: #3b7dc6; /* slightly darker on hover */
+    border-color: #3b7dc6;
+  }
+
+  footer.footer {
+    background-color: #9fbf9f !important; /* muted sage footer */
+    color: #ffffff;
+  }
+</style>
+
+  </head>
+
+  <body>
+    <div class="wrapper">
+      <!-- SIDEBAR -->
+      <div class="sidebar" data-background-color="dark">
+        <div class="sidebar-logo">
+          <div class="logo-header" data-background-color="dark">
+            <a href="indexadmin" class="logo">
+              <img src="{% static 'stadmin/assets/img/kaiadmin/logo_light.svg' %}" alt="Admin Logo" class="navbar-brand" height="20" />
+            </a>
+            <div class="nav-toggle">
+              <button class="btn btn-toggle toggle-sidebar">
+                <i class="gg-menu-right"></i>
+              </button>
+              <button class="btn btn-toggle sidenav-toggler">
+                <i class="gg-menu-left"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-wrapper scrollbar scrollbar-inner">
+          <div class="sidebar-content">
+            <ul class="nav nav-secondary">
+              <li class="nav-item">
+                <a href="viewitems">
+                  <i class="fas fa-home"></i>
+                  <p>Dashboard</p>
+                </a>
+              </li>
+              {% comment %} <li class="nav-item">
+                <a href="userdetails">
+                  <i class="fas fa-user"></i>
+                  <p>User Details</p>
+                </a>
+              </li> {% endcomment %}
+              {% comment %} <li class="nav-item">
+                <a href="deliverydetails">
+                  <i class="fas fa-truck"></i>
+                  <p>Delivery Details</p>
+                </a>
+              </li> {% endcomment %}
+              {% comment %} <li class="nav-item">
+                <a href="bookingdetails">
+                  <i class="fas fa-file"></i>
+                  <p>Booking Details</p>
+                </a>
+              </li> {% endcomment %}
+
+              <li class="nav-item active submenu">
+                <a data-bs-toggle="collapse" href="#product" class="collapsed" aria-expanded="false">
+                  <i class="fas fa-box"></i>
+                  <p>Product</p>
+                  <span class="caret"></span>
+                </a>
+                <div class="collapse show" id="product">
+                  <ul class="nav nav-collapse">
+                    <li>
+                      <a href="additems"><i class="fas fa-plus"></i> Add Product</a>
+                    </li>
+                    <li class="active">
+                      <a href="viewitems"><i class="fas fa-list"></i> View Items</a>
+                    </li>
+                  </ul>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- END SIDEBAR -->
+
+      <div class="main-panel">
+        <!-- NAVBAR -->
+        <div class="main-header">
+          <div class="main-header-logo">
+            <div class="logo-header" data-background-color="dark">
+              <a href="indexadmin" class="logo">
+                <img src="{% static 'stadmin/assets/img/kaiadmin/logo_light.svg' %}" alt="navbar brand" class="navbar-brand" height="20" />
+              </a>
+              <div class="nav-toggle">
+                <button class="btn btn-toggle toggle-sidebar">
+                  <i class="gg-menu-right"></i>
+                </button>
+                <button class="btn btn-toggle sidenav-toggler">
+                  <i class="gg-menu-left"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <nav class="navbar navbar-header navbar-header-transparent navbar-expand-lg border-bottom">
+            <div class="container-fluid">
+              <nav class="navbar navbar-header-left navbar-expand-lg navbar-form nav-search p-0 d-none d-lg-flex">
+                {% comment %} <div class="input-group">
+                  <div class="input-group-prepend">
+                    <button type="submit" class="btn btn-search pe-1">
+                      <i class="fa fa-search search-icon"></i>
+                    </button>
+                  </div>
+                  <input type="text" placeholder="Search ..." class="form-control" />
+                </div> {% endcomment %}
+              </nav>
+
+              <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
+                <li class="nav-item topbar-user dropdown hidden-caret">
+                  <a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#" aria-expanded="false">
+                    <div class="avatar-sm">
+                      <img src="{% static 'stadmin/assets/img/profile.jpg' %}" alt="..." class="avatar-img rounded-circle" />
+                    </div>
+                    <span class="profile-username">
+                      <span class="op-7">Hi,</span>
+                      <span class="fw-bold">Admin</span>
+                    </span>
+                  </a>
+                  <ul class="dropdown-menu dropdown-user animated fadeIn">
+                    <li>
+                      <a class="dropdown-item" href="#">Logout</a>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+        <!-- END NAVBAR -->
+
+        <!-- MAIN CONTENT -->
+        <div class="container mt-5">
+          <div class="card">
+            <div class="card-header bg-primary text-white">
+              <h3 class="card-title mb-0">Edit Product</h3>
+            </div>
+            <div class="card-body">
+              <form  method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="form-group mb-3">
+                  <label for="productName">Product Name</label>
+                  <input type="text" value="{{ pro.productname }}" class="form-control" id="productname" name="productname" placeholder="Enter product name"  />
+                </div>
+
+                <div class="form-group mb-3">
+                  <label for="productPrice">Price</label>
+                  <input type="number" value="{{ pro.price }}" class="form-control" id="productPrice" name="price" placeholder="Enter product price"  />
+                </div>
+
+                <div class="form-group mb-3">
+                  <label for="productDescription">Description</label>
+                  <textarea class="form-control" id="productDescription" name="description" rows="4" placeholder="Enter product description">{{ pro.description }}</textarea>
+                </div>
+          <label for="stock">Stock Quantity</label>
+          <input type="number" id="stock" name="quantity" placeholder="Enter stock quantity"  >
+
+
+
+                <div class="form-group mb-3">
+                  <label for="productCategory">Category</label>
+                  <select class="form-control" id="productCategory" name="category" >
+                    <option value="fruit">Fruit</option>
+                    <option value="vegetable">Vegetable</option>
+                    {% comment %} <option value="herb">Herb</option> {% endcomment %}
+                  </select>
+                </div>
+
+                <div class="form-group mb-3">
+                  <label for="productImage">Product Image</label>
+                  <input type="file" class="form-control" id="productImage" value="{{ pro.productimage }}" name="productimage" />
+                </div>
+
+                <button type="submit" class="btn btn-success">Save Changes</button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <!-- END MAIN CONTENT -->
+
+        <!-- FOOTER -->
+        <footer class="footer mt-5 py-3 text-center">
+          <div class="container">
+            <p class="mb-0">© 2025 Vegefoods Admin Dashboard | Powered by Kaiadmin</p>
+          </div>
+        </footer>
+        <!-- END FOOTER -->
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="{% static 'stadmin/assets/js/core/jquery-3.7.1.min.js' %}"></script>
+    <script src="{% static 'stadmin/assets/js/core/popper.min.js' %}"></script>
+    <script src="{% static 'stadmin/assets/js/core/bootstrap.min.js' %}"></script>
+    <script src="{% static 'stadmin/assets/js/plugin/jquery-scrollbar/jquery.scrollbar.min.js' %}"></script>
+    <script src="{% static 'stadmin/assets/js/kaiadmin.min.js' %}"></script>
+  </body>
+</html>

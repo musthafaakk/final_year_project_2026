@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delivery Man Home</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .availability {
+            margin-top: 10px;
+        }
+
+        .availability span {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .available {
+            color: #eaffea;
+        }
+
+        .not-available {
+            color: #ffebee;
+        }
+
+        .availability button {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #044b98e2;
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background-color: #333;
+        }
+
+        nav a {
+            color: white;
+            padding: 14px 20px;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        nav a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .delivery-card {
+            background-color: white;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0px 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .delivery-card button {
+            padding: 8px 12px;
+            margin-right: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .accept {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .delivered {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .cancel {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .accept:disabled {
+            background-color: #9e9e9e;
+            cursor: not-allowed;
+        }
+    </style>
+    <style>
+        /* Dashboard-style card */
+.task-card {
+  background: rgba(241, 248, 233, 0.95);
+  border-left: 6px solid #2e7d32;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 25px;
+  transition: 0.3s ease;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+.task-card:hover {
+  transform: translateY(-6px);
+}
+
+.task-card h4 {
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #2e7d32;
+}
+
+.task-card p {
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.task-card .btn {
+  border-radius: 25px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+/* Status badge */
+.task-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: white;
+}
+
+.bg-pending { background-color: #f9a825; }
+.bg-started { background-color: #1e88e5; }
+.bg-completed { background-color: #43a047; }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Welcome, {{ delivery.fullname }}!</h1>
+<form id="csrf-form">
+    {% csrf_token %}
+</form>
+    <div class="availability">
+    <span id="availabilityStatus" class="{% if delivery.is_available %}available{% else %}not-available{% endif %}">
+        Status: {% if delivery.is_available %}Available{% else %}Not Available{% endif %}
+    </span>
+    <button id="availabilityBtn" onclick="toggleAvailability()">
+        {% if delivery.is_available %}Set Not Available{% else %}Set Available{% endif %}
+    </button>
+</div>
+
+
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="profile2">Profile</a>
+    <a href="#">Pending Deliveries</a>
+    <a href="about">About</a>
+</nav>
+<div class="container">
+  <h2 style="text-align:center; margin-bottom:25px;">
+    Your Assigned Tasks
+  </h2>
+
+  <div class="row">
+    {% for ub in ub %}
+    <div class="col-md-4">
+      <div class="task-card">
+
+        <h4>
+          {{ ub.product.productname }} ({{ ub.quantity }})
+          <span class="task-badge
+            {% if ub.employee_work_status == 'pending' %}bg-pending
+            {% elif ub.employee_work_status == 'started' %}bg-started
+            {% else %}bg-completed{% endif %}
+          ">
+            {{ ub.employee_work_status|title }}
+          </span>
+        </h4>
+
+        <p><strong>Order ID:</strong> #10{{ ub.id }}</p>
+        <p><strong>Delivery Date:</strong> {{ ub.delivery_date }}</p>
+        <p><strong>Cutting Type:</strong> {{ ub.Cutting_Type }}</p>
+        <p><strong>Suggestions:</strong> {{ ub.suggestions }}</p>
+
+        {% if ub.employee_work_status == 'pending' %}
+        <form method="POST">
+          {% csrf_token %}
+          <input type="hidden" name="booking_id" value="{{ ub.id }}">
+          <input type="hidden" name="status" value="started">
+          <button type="submit" class="btn btn-primary btn-block">
+            🔵 Start Work
+          </button>
+        </form>
+
+        {% elif ub.employee_work_status == 'started' %}
+        <form method="POST">
+          {% csrf_token %}
+          <input type="hidden" name="booking_id" value="{{ ub.id }}">
+          <input type="hidden" name="status" value="completed">
+          <button type="submit" class="btn btn-warning btn-block">
+            🟡 Mark Completed
+          </button>
+        </form>
+
+        {% else %}
+        <button class="btn btn-success btn-block" disabled>
+          ✅ Completed
+        </button>
+        {% endif %}
+
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+      
+<div class="container">
+    <h2>Your Current Deliveries</h2>
+
+    <div class="delivery-card">
+        <h3>Order #101</h3>
+        <p>Customer: John Doe</p>
+        <p>Address: 123 Main St, Cityville | Ph: 9847548769</p>
+        <p>Status: Pending</p>
+        <p><strong>Delivery Date:</strong> 19-11-2025</p>
+        <p><strong>Delivery Time:</strong> 2:30 PM</p>
+
+        <button class="accept" onclick="updateStatus(this, 'Accepted')">Accept</button>
+        <button class="delivered" onclick="updateStatus(this, 'Delivered')">Delivered</button>
+        <button class="cancel" onclick="updateStatus(this, 'Canceled')">Cancel</button>
+    </div>
+
+    <div class="delivery-card">
+        <h3>Order #102</h3>
+        <p>Customer: Jane Smith</p>
+        <p>Address: 456 Oak Ave, Townsville | Ph: 9688172454</p>
+        <p>Status: Pending</p>
+        <p><strong>Delivery Date:</strong> 19-11-2025</p>
+        <p><strong>Delivery Time:</strong> 2:30 PM</p>
+
+        <button class="accept" onclick="updateStatus(this, 'Accepted')">Accept</button>
+        <button class="delivered" onclick="updateStatus(this, 'Delivered')">Delivered</button>
+        <button class="cancel" onclick="updateStatus(this, 'Canceled')">Cancel</button>
+    </div>
+</div> 
+
+<script>
+function toggleAvailability() {
+    fetch("{% url 'toggle_availability' %}", {
+        method: "POST",
+        headers: {
+            "X-CSRFToken": document.querySelector('[name=csrfmiddlewaretoken]').value
+        }
+    })
+    .then(response => response.json())
+    .then(data => {
+        const statusText = document.getElementById("availabilityStatus");
+        const button = document.getElementById("availabilityBtn");
+        const acceptButtons = document.querySelectorAll(".accept");
+
+        if (data.is_available) {
+            statusText.textContent = "Status: Available";
+            statusText.className = "available";
+            button.textContent = "Set Not Available";
+            acceptButtons.forEach(btn => btn.disabled = false);
+        } else {
+            statusText.textContent = "Status: Not Available";
+            statusText.className = "not-available";
+            button.textContent = "Set Available";
+            acceptButtons.forEach(btn => btn.disabled = true);
+        }
+    })
+    .catch(error => console.error("ERROR:", error));
+}
+</script>
+
+
+
+  <script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const availableBtn = document.getElementById('availableBtn');
+  const notAvailableBtn = document.getElementById('notAvailableBtn');
+  const availabilityStatus = document.getElementById('availabilityStatus');
+  const taskSection = document.getElementById('taskSection');
+
+  function updateUI(isAvailable) {
+    availabilityStatus.textContent = isAvailable ? 'Status: Available' : 'Status: Not Available';
+    availabilityStatus.style.color = isAvailable ? '#2e7d32' : '#c62828';
+    taskSection.style.display = isAvailable ? 'block' : 'none';
+  }
+
+  function saveStatus(isAvailable) {
+    fetch("{% url 'update_availability' %}", {
+      method: "POST",
+      headers: {
+        "X-CSRFToken": "{{ csrf_token }}",
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: "status=" + isAvailable
+    });
+  }
+
+  availableBtn.addEventListener('click', function () {
+    updateUI(true);
+    saveStatus(true);
+  });
+
+  notAvailableBtn.addEventListener('click', function () {
+    updateUI(false);
+    saveStatus(false);
+  });
+
+  // Initialize from database
+  {% if em.is_available %}
+      updateUI(true);
+  {% else %}
+      updateUI(false);
+  {% endif %}
+
+});
+</script>
+</body>
+</html>

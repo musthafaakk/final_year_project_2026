@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delivery Man Profile</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+    <style>
+        body {
+            background: url("{% static 'images/del_2.jpg' %}") no-repeat center center/cover;
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Navbar */
+        .navbar-green {
+            background-color: #2e8b57;
+        }
+        .navbar-green .navbar-brand,
+        .navbar-green .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+        }
+
+        /* Profile Card */
+        .profile-container {
+            max-width: 680px;
+            margin: 110px auto;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 18px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+            position: relative;
+        }
+
+        /* Profile Image */
+        .profile-img-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: -100px;
+            margin-bottom: 15px;
+        }
+
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 7px solid #fff;
+            object-fit: cover;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            background: #eee;
+        }
+
+        h3 {
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 35px;
+            color: #333;
+        }
+
+        /* Profile Rows */
+        .profile-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .profile-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #2e8b57;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            margin-right: 15px;
+        }
+
+        .profile-info {
+            flex: 1;
+        }
+
+        .profile-info label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #777;
+            display: block;
+        }
+
+        .profile-info span {
+            font-size: 15px;
+            font-weight: 500;
+            color: #222;
+            background: #f5f7f9;
+            padding: 8px 12px;
+            border-radius: 8px;
+            display: block;
+        }
+
+        /* Buttons */
+        .btn-group-custom {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 35px;
+        }
+
+        .btn-custom {
+            padding: 10px 22px;
+            font-weight: 500;
+            border-radius: 30px;
+        }
+
+        @media (max-width: 576px) {
+            .profile-container {
+                margin: 90px 15px;
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-green">
+    <div class="container">
+        <a class="navbar-brand" href="/">
+            <i class="fa-solid fa-leaf"></i> Vegefoods
+        </a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="/">
+                <i class="fa-solid fa-house"></i> Home
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- Profile Card -->
+<div class="profile-container">
+
+    <!-- Profile Picture -->
+    <div class="profile-img-wrapper">
+        {% if delivery.profile_image %}
+            <img src="{{ delivery.profile_image.url }}" class="profile-img">
+        {% else %}
+            <img src="{% static 'images/default_user.png' %}" class="profile-img">
+        {% endif %}
+    </div>
+
+    <h3>Delivery Man Profile</h3>
+
+    <div class="profile-row">
+        <div class="profile-icon"><i class="fa-solid fa-user"></i></div>
+        <div class="profile-info">
+            <label>Full Name</label>
+            <span>{{ delivery.fullname }}</span>
+        </div>
+    </div>
+
+    <div class="profile-row">
+        <div class="profile-icon"><i class="fa-solid fa-envelope"></i></div>
+        <div class="profile-info">
+            <label>Email</label>
+            <span>{{ delivery.email }}</span>
+        </div>
+    </div>
+
+    <div class="profile-row">
+        <div class="profile-icon"><i class="fa-solid fa-phone"></i></div>
+        <div class="profile-info">
+            <label>Phone Number</label>
+            <span>{{ delivery.phonenumber }}</span>
+        </div>
+    </div>
+
+    <div class="profile-row">
+        <div class="profile-icon"><i class="fa-solid fa-location-dot"></i></div>
+        <div class="profile-info">
+            <label>Address</label>
+            <span>{{ delivery.address }}</span>
+        </div>
+    </div>
+
+    <div class="profile-row">
+        <div class="profile-icon"><i class="fa-solid fa-clock"></i></div>
+        <div class="profile-info">
+            <label>Available Time</label>
+            <span>{{ delivery.time }}</span>
+        </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="btn-group-custom">
+        <a href="deliveryhome" class="btn btn-outline-secondary btn-custom">
+            <i class="fa-solid fa-arrow-left"></i> Back
+        </a>
+
+        <a href="{% url 'deditprof2' delivery.id %}" class="btn btn-success btn-custom">
+            <i class="fa-solid fa-pen"></i> Edit Profile
+        </a>
+    </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="{% static 'js/jquery.min.js' %}"></script>
+<script src="{% static 'js/bootstrap.bundle.min.js' %}"></script>
+
+</body>
+</html>

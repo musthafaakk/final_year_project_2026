@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <title>Employee Dashboard - Vegetable Cutting Project</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700&display=swap" rel="stylesheet">
+
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="{% static 'css/bootstrap.min.css'%}">
+  <link rel="stylesheet" href="{% static 'css/style.css'%}">
+
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #e8f5e9, #c8e6c9);
+      font-family: 'Poppins', sans-serif;
+      color: #222;
+    }
+
+    .navbar {
+      background-color: #2e7d32 !important;
+    }
+    .navbar .nav-link { color: #fff !important; font-weight: 500; }
+    .navbar-brand { color: #fff !important; font-weight: 700; }
+
+    /* Dashboard Section */
+    .dashboard-section {
+      position: relative;
+      border-radius: 15px;
+      padding: 3em 2em;
+      margin: 3em auto;
+      max-width: 1200px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      background-image: url("{% static 'images/dashboard-bg.jpg' %}");
+      background-size: cover;
+      background-position: center;
+      background-color: rgba(255,255,255,0.8);
+      background-blend-mode: overlay;
+    }
+
+    .task-card {
+      background: rgba(241, 248, 233, 0.9);
+      border-left: 6px solid #2e7d32;
+      border-radius: 10px;
+      padding: 25px;
+      margin-bottom: 30px;
+      transition: 0.3s ease;
+    }
+
+    .task-card:hover { transform: translateY(-5px); }
+
+    .task-badge { padding: 5px 12px; border-radius: 25px; color: #fff; }
+
+    .bg-primary-veg { background-color: #388e3c; }
+    .bg-warning-veg { background-color: #f9a825; }
+    .bg-success-veg { background-color: #66bb6a; }
+
+    .btn { border-radius: 25px; font-weight: 600; }
+
+    /* Availability Box */
+    .availability-box {
+      background: rgba(232, 245, 233, 0.9);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    }
+
+    #availabilityStatus {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* Small active style for chosen button */
+    .availability-box .btn.active {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">Vegefoods</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="ftco-nav">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item"><a href="/" class="nav-link">Home</a></li>
+          <li class="nav-item active"><a href="empprofile" class="nav-link">Profile</a></li>
+          <li class="nav-item"><a href="about" class="nav-link">About</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Section -->
+  <section class="dashboard-section">
+    <div class="container text-center">
+      
+      <div class="heading-section mb-5">
+        <h2>Welcome, <span style="color:#43a047;">{{em.username}} !</span></h2>
+        <p>Select your availability before tasks are shown.</p>
+      </div>
+
+      <!-- ✅ Employee Availability Buttons (NEW SECTION ADDED HERE) -->
+      <div class="availability-box mb-5">
+        <h4>Are you available for work?</h4>
+
+        <div class="btn-group mt-3" role="group" aria-label="Availability buttons">
+          <button id="availableBtn" type="button" class="btn btn-success px-4">Available</button>
+          <button id="notAvailableBtn" type="button" class="btn btn-danger px-4">Not Available</button>
+        </div>
+
+        <p id="availabilityStatus" class="mt-3" style="color:#2e7d32;">
+          Status: Available
+        </p>
+      </div>
+      <!-- END Availability Section -->
+
+      <!-- TASKS WRAPPER (will be shown/hidden based on availability) -->
+      <div id="taskSection">
+        <div class="row">
+          {% for ub in ub  %}
+          <div class="col-md-4">
+            <div class="task-card">
+              {% comment %} <h4>{{ub.product.productname}} ({{ub.quantity}}) <span class="task-badge bg-primary-veg">High</span></h4> {% endcomment %}
+              <h4>{{ub.product.productname}} ({{ub.quantity}})</h4>
+              <p><strong>Order ID:</strong> #10{{ub.id}}</p>
+              <p><strong>Delivery Date:</strong> {{ub.delivery_date}}</p>
+              <p><strong>Cutting Type:</strong> {{ub.Cutting_Type}}</p>
+              <p><strong>Suggestions:</strong> {{ub.suggestions}}</p>
+              {% comment %} <form method="POST">
+  {% csrf_token %}
+  <input type="hidden" name="booking_id" value="{{ ub.id }}">
+  <input type="hidden" name="status" value="started">
+  <button type="submit" class="btn btn-danger btn-block">
+ 🔵 Start Work
+  </button>
+</form> {% endcomment %}
+  {% if ub.employee_work_status == 'pending'  %}
+<form method="POST">
+  {% csrf_token %}
+  <input type="hidden" name="booking_id" value="{{ ub.id }}">
+  <input type="hidden" name="status" value="started">
+  <button type="submit" class="btn btn-primary btn-block">
+    🔵 Start Work
+  </button>
+</form>
+
+{% elif ub.employee_work_status == 'started' %}
+<form method="POST">
+  {% csrf_token %}
+  <input type="hidden" name="booking_id" value="{{ ub.id }}">
+  <input type="hidden" name="status" value="completed">
+  <button type="submit" class="btn btn-warning btn-block">
+    🟡 Mark Completed
+  </button>
+</form>
+
+{% elif ub.employee_work_status == 'completed' %}
+<button class="btn btn-success btn-block" disabled>
+  ✅ Completed
+</button>
+{% endif %}
+
+<br>
+ 
+{% if ub.employee_work_status == 'completed' %}
+<a href="{% url 'ass_deliveryman' ub.id %}">
+ <button class="btn btn-success btn-block" >
+  Assign Delivery
+</button>
+</a>
+{% else %}
+ <button class="btn btn-success btn-block" hide >
+<a href=""> </a>
+</button>
+
+{% endif %}
+
+{% comment %} {% if ub.employee_work_status == 'pending' %}
+  <button class="btn btn-primary btn-block"
+          onclick="updateStatus({{ ub.id }}, 'started')">
+    Start Work
+  </button>
+
+{% elif ub.employee_work_status == 'started' or ub.employee_work_status == 'ongoing' %}
+  <button class="btn btn-warning btn-block"
+          onclick="updateStatus({{ ub.id }}, 'completed')">
+    Mark Completed
+  </button>
+
+{% elif ub.employee_work_status == 'completed' %}
+  <button class="btn btn-success btn-block" disabled>
+    ✔ Completed
+  </button>
+{% endif %} {% endcomment %}
+            </div>
+          </div>
+        {% endfor %}
+          {% comment %} <div class="col-md-4">
+            <div class="task-card">
+              <h4>Chop Onions (30 KG) <span class="task-badge bg-warning-veg">Medium</span></h4>
+              <p><strong>Order ID:</strong> #1031</p>
+              <p><strong>Deadline:</strong> End of Day</p>
+              <p>Slice 30 kg of onions into thin rings.</p>
+              <button class="btn btn-secondary btn-block">In Progress</button>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="task-card" style="opacity: 0.9;">
+              <h4>Wash Cabbage (100 Heads) <span class="task-badge bg-success-veg">Done</span></h4>
+              <p><strong>Order ID:</strong> #1028</p>
+              <p><strong>Completed:</strong> 9:30 AM</p>
+              <p>Washed and cleaned 100 heads of cabbage.</p>
+              <button class="btn btn-light btn-block" disabled>✔ Completed</button>
+            </div>
+          </div> {% endcomment %}
+        </div>
+
+        <div class="text-center mt-4">
+          <a href="#" class="btn btn-success py-3 px-5" style="border-radius: 30px;">View All Previous Tasks</a>
+        </div>
+      </div>
+      <!-- END TASKS WRAPPER -->
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="ftco-footer">
+    <div class="container text-center">
+      <h2>Vegefoods</h2>
+      <p>Ready-to-use fresh vegetables for every kitchen.</p>
+      <p>© <script>document.write(new Date().getFullYear());</script> Vegefoods | Made with ❤️</p>
+    </div>
+  </footer>
+
+
+<script>
+function updateStatus(bookingId, status) {
+  fetch("{% url 'emphome' %}", {
+    method: "POST",
+    headers: {
+      "X-CSRFToken": "{{ csrf_token }}",
+      "Content-Type": "application/x-www-form-urlencoded"
+    },
+    body: "booking_id=" + bookingId + "&status=" + status
+  })
+  .then(response => response.json())
+  .then(data => {
+    if (data.success) {
+      location.reload(); // refresh to update button UI
+    }
+  });
+}
+</script>
+
+
+
+
+  <script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  const availableBtn = document.getElementById('availableBtn');
+  const notAvailableBtn = document.getElementById('notAvailableBtn');
+  const availabilityStatus = document.getElementById('availabilityStatus');
+  const taskSection = document.getElementById('taskSection');
+
+  function updateUI(isAvailable) {
+    availabilityStatus.textContent = isAvailable ? 'Status: Available' : 'Status: Not Available';
+    availabilityStatus.style.color = isAvailable ? '#2e7d32' : '#c62828';
+    taskSection.style.display = isAvailable ? 'block' : 'none';
+  }
+
+  function saveStatus(isAvailable) {
+    fetch("{% url 'update_availability' %}", {
+      method: "POST",
+      headers: {
+        "X-CSRFToken": "{{ csrf_token }}",
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: "status=" + isAvailable
+    });
+  }
+
+  availableBtn.addEventListener('click', function () {
+    updateUI(true);
+    saveStatus(true);
+  });
+
+  notAvailableBtn.addEventListener('click', function () {
+    updateUI(false);
+    saveStatus(false);
+  });
+
+  // Initialize from database
+  {% if em.is_available %}
+      updateUI(true);
+  {% else %}
+      updateUI(false);
+  {% endif %}
+
+});
+</script>
+
+  <!-- Scripts -->
+  {% comment %} <script>
+    // Use DOMContentLoaded to ensure elements exist
+    document.addEventListener('DOMContentLoaded', function () {
+      const availableBtn = document.getElementById('availableBtn');
+      const notAvailableBtn = document.getElementById('notAvailableBtn');
+      const availabilityStatus = document.getElementById('availabilityStatus');
+      const taskSection = document.getElementById('taskSection');
+
+      // Key used for local persistence (so employee choice survives reload)
+      const STORAGE_KEY = 'employeeAvailable';
+
+      // Helper to apply visual active state to the chosen button
+      function setActiveButton(isAvailable) {
+        if (isAvailable) {
+          availableBtn.classList.add('active');
+          notAvailableBtn.classList.remove('active');
+        } else {
+          availableBtn.classList.remove('active');
+          notAvailableBtn.classList.add('active');
+        }
+      }
+
+      // Set current status UI and show/hide tasks
+      function setStatus(isAvailable, persist = true) {
+        availabilityStatus.textContent = isAvailable ? 'Status: Available' : 'Status: Not Available';
+        availabilityStatus.style.color = isAvailable ? '#2e7d32' : '#c62828';
+        taskSection.style.display = isAvailable ? 'block' : 'none';
+        setActiveButton(isAvailable);
+        if (persist) {
+          try {
+            localStorage.setItem(STORAGE_KEY, isAvailable ? '1' : '0');
+          } catch (e) {
+            // localStorage may fail in some contexts; ignore silently
+          }
+        }
+      }
+
+      // Event listeners
+      availableBtn.addEventListener('click', function () { setStatus(true); });
+      notAvailableBtn.addEventListener('click', function () { setStatus(false); });
+
+      // Initialize from localStorage if available, otherwise default to Available
+      let stored = null;
+      try {
+        stored = localStorage.getItem(STORAGE_KEY);
+      } catch (e) {
+        stored = null;
+      }
+
+      if (stored === '0') {
+        setStatus(false, false); // don't rewrite storage
+      } else {
+        // default to available when nothing stored or value is '1'
+        setStatus(true, false);
+      }
+    });
+  </script>
+ {% endcomment %}
+  <script src="{% static 'js/jquery.min.js'%}"></script>
+  <script src="{% static 'js/bootstrap.min.js'%}"></script>
+</body>
+</html>
+
+
+
+
+
+{% comment %}         
+<div class="container">
+    <h2>Your Current Deliveries</h2>
+
+    <div class="delivery-card">
+        <h3>Order #101</h3>
+        <p>Customer: John Doe</p>
+        <p>Address: 123 Main St, Cityville | Ph: 9847548769</p>
+        <p>Status: Pending</p>
+        <p><strong>Delivery Date:</strong> 19-11-2025</p>
+        <p><strong>Delivery Time:</strong> 2:30 PM</p>
+
+        <button class="accept" onclick="updateStatus(this, 'Accepted')">Accept</button>
+        <button class="delivered" onclick="updateStatus(this, 'Delivered')">Delivered</button>
+        <button class="cancel" onclick="updateStatus(this, 'Canceled')">Cancel</button>
+    </div>
+
+    <div class="delivery-card">
+        <h3>Order #102</h3>
+        <p>Customer: Jane Smith</p>
+        <p>Address: 456 Oak Ave, Townsville | Ph: 9688172454</p>
+        <p>Status: Pending</p>
+        <p><strong>Delivery Date:</strong> 19-11-2025</p>
+        <p><strong>Delivery Time:</strong> 2:30 PM</p>
+
+        <button class="accept" onclick="updateStatus(this, 'Accepted')">Accept</button>
+        <button class="delivered" onclick="updateStatus(this, 'Delivered')">Delivered</button>
+        <button class="cancel" onclick="updateStatus(this, 'Canceled')">Cancel</button>
+    </div>
+</div> {% endcomment %}

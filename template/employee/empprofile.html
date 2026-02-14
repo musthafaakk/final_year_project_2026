@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Profile</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    .navbar-custom {
+      background: #2e7d32;
+    }
+    .navbar-custom .navbar-brand,
+    .navbar-custom .nav-link {
+      color: #fff !important;
+      font-weight: 600;
+    }
+
+    /* Profile Wrapper */
+    .profile-wrapper {
+      max-width: 900px;
+      margin: 70px auto;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 25px 55px rgba(0,0,0,0.2);
+      overflow: hidden;
+      display: flex;
+      transition: transform 0.3s ease;
+    }
+
+    .profile-wrapper:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Left Panel */
+    .profile-left {
+      width: 35%;
+      background: linear-gradient(135deg, #43a047, #66bb6a);
+      color: #fff;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .profile-pic-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+
+    .profile-pic {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 6px solid rgba(255,255,255,0.9);
+      object-fit: cover;
+      background: #fff;
+    }
+
+    .upload-btn {
+      position: absolute;
+      bottom: 5px;
+      right: 5px;
+      background: #fff;
+      color: #2e7d32;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .profile-left h3 {
+      margin-top: 15px;
+      font-weight: 600;
+    }
+
+    .profile-left p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    /* Right Panel */
+    .profile-right {
+      width: 65%;
+      padding: 40px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid #eee;
+      transition: background 0.3s ease;
+    }
+
+    .info-row:hover {
+      background: #f9f9f9;
+    }
+
+    .info-label {
+      width: 30%;
+      font-weight: 600;
+      color: #333;
+      display: flex;
+      align-items: center;
+    }
+
+    .info-label i {
+      color: #4CAF50;
+      margin-right: 10px;
+    }
+
+    .info-value {
+      width: 45%;
+    }
+
+    .info-value span {
+      color: #555;
+      display: block;
+    }
+
+    .info-value input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      display: none;
+      font-family: inherit;
+    }
+
+    .edit-btn {
+      background: none;
+      border: none;
+      color: #4CAF50;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .edit-btn:hover {
+      color: #2e7d32;
+    }
+
+    .save-btn {
+      margin-top: 30px;
+      background: #4CAF50;
+      color: #fff;
+      padding: 12px 32px;
+      border-radius: 30px;
+      border: none;
+      font-weight: 600;
+      display: block;
+      margin-left: auto;
+    }
+
+    .save-btn:hover {
+      background: #2e7d32;
+    }
+
+    @media (max-width: 768px) {
+      .profile-wrapper {
+        flex-direction: column;
+      }
+      .profile-left, .profile-right {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container">
+    <a class="navbar-brand" href="/">Vegefoods</a>
+    <div class="navbar-nav ms-auto">
+      <a href="emphome" class="nav-link">Back</a>
+      <a href="/" class="nav-link">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Profile -->
+<div class="profile-wrapper">
+
+  <!-- Left -->
+  <div class="profile-left">
+    <div class="profile-pic-wrapper">
+      {% if pro.profile_image %}
+        <img src="{{ pro.profile_image.url }}" id="profilePic" class="profile-pic">
+      {% else %}
+        <img src="{% static 'images/default_user.png' %}" id="profilePic" class="profile-pic">
+      {% endif %}
+
+      <label for="imgUpload" class="upload-btn">
+        <i class="fa-solid fa-camera"></i>
+      </label>
+      <input type="file" id="imgUpload" hidden>
+    </div>
+
+    <h3>{{ pro.firstname }} {{ pro.lastname }}</h3>
+    <p>Employee</p>
+  </div>
+
+  <!-- Right -->
+  <div class="profile-right">
+
+    <!-- FIELD -->
+    <div class="info-row">
+      <div class="info-label"><i class="fa fa-user"></i> First Name</div>
+      <div class="info-value">
+        <span>{{ pro.firstname }}</span>
+        <input type="text" value="{{ pro.firstname }}">
+      </div>
+      <button class="edit-btn"><i class="fa fa-pen"></i></button>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label"><i class="fa fa-user"></i> Last Name</div>
+      <div class="info-value">
+        <span>{{ pro.lastname }}</span>
+        <input type="text" value="{{ pro.lastname }}">
+      </div>
+      <button class="edit-btn"><i class="fa fa-pen"></i></button>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label"><i class="fa fa-envelope"></i> Email</div>
+      <div class="info-value">
+        <span>{{ pro.email }}</span>
+        <input type="email" value="{{ pro.email }}">
+      </div>
+      <button class="edit-btn"><i class="fa fa-pen"></i></button>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label"><i class="fa fa-phone"></i> Phone</div>
+      <div class="info-value">
+        <span>{{ pro.phonenumber }}</span>
+        <input type="text" value="{{ pro.phonenumber }}">
+      </div>
+      <button class="edit-btn"><i class="fa fa-pen"></i></button>
+    </div>
+
+    <div class="info-row">
+      <div class="info-label"><i class="fa fa-location-dot"></i> Address</div>
+      <div class="info-value">
+        <span>{{ pro.address }}</span>
+        <input type="text" value="{{ pro.address }}">
+      </div>
+      <button class="edit-btn"><i class="fa fa-pen"></i></button>
+    </div>
+
+    <button class="save-btn">
+      <i class="fa fa-floppy-disk"></i> Save Changes
+    </button>
+
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+  // INLINE EDIT FIX (WORKING)
+  document.querySelectorAll('.edit-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const row = btn.closest('.info-row');
+      const span = row.querySelector('span');
+      const input = row.querySelector('input');
+
+      if (input.style.display === 'none' || input.style.display === '') {
+        input.style.display = 'block';
+        span.style.display = 'none';
+        btn.innerHTML = '<i class="fa fa-check"></i>';
+      } else {
+        span.textContent = input.value;
+        span.style.display = 'block';
+        input.style.display = 'none';
+        btn.innerHTML = '<i class="fa fa-pen"></i>';
+      }
+    });
+  });
+
+  // PROFILE IMAGE PREVIEW
+  document.getElementById('imgUpload').addEventListener('change', function () {
+    const file = this.files[0];
+    if (file) {
+      document.getElementById('profilePic').src = URL.createObjectURL(file);
+    }
+  });
+</script>
+
+</body>
+</html>

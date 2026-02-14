@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Recipe Generator</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg0: #0b1220;
+        --bg1: #0f172a;
+        --card: rgba(255, 255, 255, 0.06);
+        --card2: rgba(255, 255, 255, 0.08);
+        --border: rgba(255, 255, 255, 0.12);
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.72);
+        --muted2: rgba(255, 255, 255, 0.6);
+        --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        --accent: #7c3aed;
+        --accent2: #22c55e;
+        --danger: #ef4444;
+        --ring: rgba(124, 58, 237, 0.35);
+        --radius: 16px;
+      }
+
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg0: #f6f7fb;
+          --bg1: #eef2ff;
+          --card: rgba(255, 255, 255, 0.75);
+          --card2: rgba(255, 255, 255, 0.9);
+          --border: rgba(15, 23, 42, 0.12);
+          --text: rgba(15, 23, 42, 0.92);
+          --muted: rgba(15, 23, 42, 0.72);
+          --muted2: rgba(15, 23, 42, 0.6);
+          --shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+          --ring: rgba(124, 58, 237, 0.22);
+        }
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(900px 500px at 10% 0%, rgba(124, 58, 237, 0.35), transparent 60%),
+          radial-gradient(900px 500px at 90% 10%, rgba(34, 197, 94, 0.22), transparent 60%),
+          linear-gradient(180deg, var(--bg0), var(--bg1));
+        min-height: 100vh;
+        line-height: 1.55;
+      }
+
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 34px 16px 54px;
+      }
+
+      .top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+
+      .brand {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .logo {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(18px 18px at 30% 30%, rgba(255, 255, 255, 0.35), transparent 60%),
+          linear-gradient(135deg, rgba(124, 58, 237, 0.9), rgba(34, 197, 94, 0.75));
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.2);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+      }
+
+      p.sub {
+        margin: 6px 0 0;
+        color: var(--muted);
+        max-width: 60ch;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      @media (min-width: 920px) {
+        .grid {
+          grid-template-columns: 420px 1fr;
+          gap: 18px;
+          align-items: start;
+        }
+      }
+
+      .card {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+        background: var(--card);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(10px);
+      }
+
+      .card h2 {
+        margin: 0 0 10px;
+        font-size: 16px;
+        letter-spacing: -0.01em;
+      }
+
+      .hint { color: var(--muted2); font-size: 13px; }
+
+      form { display: grid; gap: 12px; }
+
+      label {
+        display: block;
+        font-weight: 650;
+        margin-bottom: 6px;
+      }
+
+      .field {
+        display: grid;
+        gap: 6px;
+      }
+
+      .input {
+        width: 100%;
+        padding: 11px 12px;
+        font-size: 15px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--card2);
+        color: var(--text);
+        outline: none;
+        transition: border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
+      }
+
+      .input:focus {
+        border-color: rgba(124, 58, 237, 0.55);
+        box-shadow: 0 0 0 6px var(--ring);
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        font-size: 15px;
+        font-weight: 650;
+        border: 0;
+        border-radius: 12px;
+        cursor: pointer;
+        background: linear-gradient(135deg, rgba(124, 58, 237, 0.95), rgba(34, 197, 94, 0.85));
+        color: white;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+        transition: transform 120ms ease, filter 120ms ease;
+      }
+
+      .btn:hover { filter: brightness(1.05); }
+      .btn:active { transform: translateY(1px); }
+
+      .btn-secondary {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--border);
+        box-shadow: none;
+      }
+
+      /* TTS styles (currently disabled)
+      .btn-small {
+        padding: 8px 12px;
+        font-size: 14px;
+        border-radius: 12px;
+      }
+
+      .btn[disabled],
+      .btn-secondary[disabled] {
+        opacity: 0.55;
+        cursor: not-allowed;
+        transform: none;
+      }
+      */
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--muted);
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      .recipe {
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .recipe p { margin: 0 0 10px; }
+      .recipe p:last-child { margin-bottom: 0; }
+      .recipe strong { color: var(--text); }
+      .recipe code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+        font-size: 0.95em;
+        padding: 0.1em 0.35em;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .empty {
+        display: grid;
+        gap: 10px;
+        color: var(--muted);
+      }
+
+      .empty .big {
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.01em;
+      }
+
+      .footer {
+        margin-top: 18px;
+        color: var(--muted2);
+        font-size: 12.5px;
+      }
+
+      .footer code {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      }
+
+      /* TTS layout (currently disabled)
+      .recipe-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+
+      .tts-actions {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+      }
+      */
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 10.5C6 7.462 8.462 5 11.5 5H18a1 1 0 0 1 1 1v6.5C19 16.09 16.09 19 12.5 19S6 16.09 6 12.5v-2Z" stroke="white" stroke-width="1.6" opacity="0.95"/>
+              <path d="M6 12h7.5" stroke="white" stroke-width="1.6" opacity="0.95"/>
+              <path d="M10.25 5.25c0-1.1.9-2 2-2" stroke="white" stroke-width="1.6" stroke-linecap="round" opacity="0.95"/>
+            </svg>
+          </div>
+          <div>
+            <h1>Recipe Generator</h1>
+            <p class="sub">Turn a handful of ingredients into a clear, step‑by‑step recipe.</p>
+          </div>
+        </div>
+        <div class="badge" title="Recipe helper">
+          <span aria-hidden="true">●</span>
+          <span>Recipe helper</span>
+        </div>
+      </header>
+
+      <main class="grid">
+        <section class="card">
+          <h2>Input</h2>
+          <form method="post" action="{% url 'recipee' %}" id="recipe-form">
+            {% csrf_token %}
+            <div class="field">
+              <label for="ingredients">What do you have?</label>
+              <input type="hidden" name="mode" value="auto" />
+              <input
+                class="input"
+                id="ingredients"
+                name="ingredients"
+                type="text"
+                placeholder="Type a dish name or a comma-separated list (e.g., chicken alfredo or chicken, pasta, garlic)"
+                autocomplete="off"
+                value="{{ ingredients_value|default:''|escape }}"
+                required
+              />
+              <div class="hint">Tip: dish name = no commas; ingredients list = comma-separated.</div>
+            </div>
+            <div class="actions">
+              <button class="btn" type="submit" id="generate-btn">
+                <span>Submit</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M13 5l7 7-7 7" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M4 12h15" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </button>
+              <button class="btn btn-secondary" type="button" id="clear-btn">Clear</button>
+            </div>
+          </form>
+          <div class="footer">Tip: choose “Dish name” when you know what you want to make.</div>
+        </section>
+
+        <section class="card" aria-live="polite">
+          <h2>Recipe</h2>
+          <!--
+          TTS controls (disabled)
+          <div class="recipe-top">
+            <h2 style="margin:0">Recipe</h2>
+            <div class="tts-actions" aria-label="Read aloud controls">
+              <button class="btn btn-small" type="button" id="tts-read" {% if not recipe %}disabled{% endif %}>Read aloud</button>
+              <button class="btn btn-secondary btn-small" type="button" id="tts-stop" disabled>Stop</button>
+            </div>
+          </div>
+          -->
+          {% if recipe %}
+            <div class="recipe" id="recipe">{{ recipe|safe }}</div>
+          {% else %}
+            <div class="empty">
+              <div class="big">Ready when you are.</div>
+              <div class="hint">Enter ingredients on the left, then click Generate.</div>
+            </div>
+          {% endif %}
+        </section>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        var clearBtn = document.getElementById("clear-btn");
+        var input = document.getElementById("ingredients");
+        var form = document.getElementById("recipe-form");
+        var generateBtn = document.getElementById("generate-btn");
+
+        if (clearBtn && input) {
+          clearBtn.addEventListener("click", function () {
+            input.value = "";
+            input.focus();
+          });
+        }
+
+        if (form && generateBtn) {
+          form.addEventListener("submit", function () {
+            generateBtn.disabled = true;
+            generateBtn.style.opacity = "0.85";
+            generateBtn.style.cursor = "wait";
+            generateBtn.querySelector("span").textContent = "Generating…";
+          });
+        }
+
+        /*
+        TTS (disabled)
+
+        var ttsRead = document.getElementById("tts-read");
+        var ttsStop = document.getElementById("tts-stop");
+        var recipeEl = document.getElementById("recipe");
+        var ttsSupported = "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+        var currentUtterance = null;
+
+        function getRecipeText() {
+          if (!recipeEl) return "";
+          return (recipeEl.innerText || "").replace(/\s+\n/g, "\n").trim();
+        }
+
+        function stopTTS() {
+          if (!ttsSupported) return;
+          window.speechSynthesis.cancel();
+          currentUtterance = null;
+          if (ttsStop) ttsStop.disabled = true;
+          if (ttsRead) ttsRead.disabled = !recipeEl;
+        }
+
+        if (ttsRead) {
+          if (!ttsSupported) {
+            ttsRead.disabled = true;
+            ttsRead.title = "Text-to-speech is not supported in this browser.";
+          } else {
+            ttsRead.addEventListener("click", function () {
+              var text = getRecipeText();
+              if (!text) return;
+
+              stopTTS();
+
+              currentUtterance = new SpeechSynthesisUtterance(text);
+              currentUtterance.rate = 1;
+              currentUtterance.pitch = 1;
+              currentUtterance.onend = function () {
+                if (ttsStop) ttsStop.disabled = true;
+              };
+              currentUtterance.onerror = function () {
+                if (ttsStop) ttsStop.disabled = true;
+              };
+
+              if (ttsStop) ttsStop.disabled = false;
+              window.speechSynthesis.speak(currentUtterance);
+            });
+          }
+        }
+
+        if (ttsStop && ttsSupported) {
+          ttsStop.addEventListener("click", stopTTS);
+        }
+        */
+      })();
+    </script>
+  </body>
+</html>

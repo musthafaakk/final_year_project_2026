@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+  <head>
+    <title>Vegefoods - Product Details | Bell Pepper</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Lora:400,400i,700,700i&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Amatic+SC:400,700&display=swap" rel="stylesheet">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="{% static 'css/open-iconic-bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/animate.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/owl.theme.default.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/magnific-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'css/aos.css' %}">
+    <link rel="stylesheet" href="{% static 'css/ionicons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/bootstrap-datepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'css/jquery.timepicker.css' %}">
+    <link rel="stylesheet" href="{% static 'css/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/icomoon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+      /* Back Button Styling */
+      .back-btn {
+        position: fixed;
+        top: 18px;
+        left: 18px;
+        z-index: 9999;
+        padding: 8px 18px;
+        border: 2px solid #ffffff;
+        color: #ffffff;
+        font-weight: 600;
+        background: rgba(0,0,0,0.25);
+        border-radius: 30px;
+        backdrop-filter: blur(4px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        text-decoration: none;
+      }
+      .back-btn:hover {
+        background: rgba(255,255,255,0.10);
+        color: white;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+
+  <body class="goto-here">
+
+    <!-- 🔙 Back Button -->
+    <a href="javascript:history.back()" class="back-btn">← Back</a>
+
+    <!-- 🌿 Top Bar -->
+    <div class="py-1 bg-primary">
+      <div class="container">
+        <div class="row no-gutters d-flex align-items-start align-items-center px-md-0">
+          <div class="col-lg-12 d-block">
+            <div class="row d-flex">
+              <div class="col-md pr-4 d-flex topper align-items-center">
+                <div class="icon mr-2 d-flex justify-content-center align-items-center">
+                  <span class="icon-phone2"></span>
+                </div>
+                <span class="text">+ 1235 2355 98</span>
+              </div>
+              <div class="col-md pr-4 d-flex topper align-items-center">
+                <div class="icon mr-2 d-flex justify-content-center align-items-center">
+                  <span class="icon-paper-plane"></span>
+                </div>
+                <span class="text">youremail@email.com</span>
+              </div>
+              <div class="col-md-5 pr-4 d-flex topper align-items-center text-lg-right">
+                <span class="text">3-5 Business days delivery &amp; Free Returns</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🌾 Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+      <div class="container">
+        <a class="navbar-brand" href="{% url 'index' %}" style="color: white;">Vegefoods</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav"
+          aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="oi oi-menu"></span> Menu
+        </button>
+
+        <div class="collapse navbar-collapse" id="ftco-nav">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item"><a href="userhome" class="nav-link" style="color: white;">Home</a></li>
+
+            <li class="nav-item cta cta-colored">
+              <a href="cart.html" class="nav-link" style="color: white;">
+                <span class="icon-shopping_cart"></span> [0]
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 🥬 Product Details Section -->
+    <section class="ftco-section bg-light">
+      <div class="card shadow-lg border-0 p-4 text-white position-relative" 
+          style="background: linear-gradient(135deg, #20B2AA, #008080); 
+                  border-radius: 20px; 
+                  min-height: 500px;">
+<form method="post">
+  {% csrf_token %}
+
+        <!-- Overlay -->
+        <div class="overlay position-absolute w-100 h-100" 
+            style="top: 0; left: 0; background: rgba(0, 0, 0, 0.4); border-radius: 20px; z-index: 1;"></div>
+
+        <!-- Card Content -->
+        <div class="position-relative" style="z-index: 2;">
+ 
+          <div id="productCarousel" class="carousel slide mb-3" data-bs-ride="carousel">
+            <div class="carousel-inner text-center">
+              <div class="carousel-item active">
+                <img src="{{ product.productimage.url }}" 
+                    class="img-fluid rounded mb-3" 
+                    style="max-height: 250px; object-fit: cover;" 
+                    alt="Product image">
+              </div>
+            </div>
+          </div>
+
+          <h3 class="text-white text-center">{{ product.productname }}</h3>
+          <p class="text-white-50 text-center">{{ product.description }}</p>
+          <p class="text-center">{{ product.quantity }}g</p>
+          <h4 class="text-center text-warning">₹{{ product.price }} <del class="text-light"></del></h4>
+
+    
+<!-- Centered Input Fields -->
+<div class="d-flex justify-content-center mt-3">
+  <div class="row g-2 text-center" style="max-width: 420px;">
+
+    <!-- Quantity -->
+    <div class="col-4">
+      <input type="number"
+        id="quantity_input"
+        name="quantity"
+        class="form-control form-control-sm text-center rounded-pill shadow-sm"
+        placeholder="Qty"
+        min="1"
+        required>
+    </div>
+
+   <!-- Delivery Date -->
+<div class="col-4">
+  <input type="date"
+    id="delivery_date_input"
+    name="delivery_date"
+    class="form-control form-control-sm text-center rounded-pill shadow-sm"
+    required>
+</div>
+
+    
+            <!-- Cut / Raw -->
+            <div class="col-6 col-md-3">
+              <select name="Cutting_Type"
+                class="form-control form-control-sm text-center rounded-pill shadow-sm"
+                required>
+                <option value="" disabled selected>Type</option>
+                <option value="raw">Raw</option>
+                <option value="cut">Cut</option>
+              </select>
+            </div>
+    <!-- Amount -->
+    <div class="col-12">
+      <input type="text"
+        id="amount"
+        
+        name="suggestions"
+        class="form-control form-control-sm text-center rounded-pill shadow-sm"
+        placeholder="Suggestions"  >
+    </div>
+    <div class="col-4">
+      <input type="text" hidden
+        id="amount"
+        value="{{ product.price }}"
+        name="amount"
+        class="form-control form-control-sm text-center rounded-pill shadow-sm"
+        placeholder="₹ Amount">
+    </div>
+
+  </div>
+</div>
+
+      <button type="submit" class="btn btn-light btn-lg w-100 text-success fw-bold">
+  Book Now
+</button>
+
+        </div>
+      </div>
+          </form>
+
+
+
+    </section>
+
+    <script>
+  const dateInput = document.getElementById("delivery_date_input");
+
+  const today = new Date();
+  const maxDate = new Date();
+
+  // Allow 7 days including today
+  maxDate.setDate(today.getDate() + 6);
+
+  // Format date as YYYY-MM-DD
+  const formatDate = (date) => date.toISOString().split('T')[0];
+
+  dateInput.min = formatDate(today);
+  dateInput.max = formatDate(maxDate);
+</script>
+
+    <script>
+      const quantityElem = document.getElementById('quantity');
+      const increaseBtn = document.getElementById('increase');
+      const decreaseBtn = document.getElementById('decrease');
+
+      increaseBtn.addEventListener('click', () => {
+        let current = parseInt(quantityElem.textContent);
+        quantityElem.textContent = current + 1;
+      });
+
+      decreaseBtn.addEventListener('click', () => {
+        let current = parseInt(quantityElem.textContent);
+        if (current > 1) {
+          quantityElem.textContent = current - 1;
+        }
+      });
+    </script>
+
+    <!-- JS Files -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/jquery.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+
+  </body>
+</html>
